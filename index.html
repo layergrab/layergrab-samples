@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LayerGrab Open CC BY 4.0 Image-to-Layers Samples &amp; Benchmarks</title>
+  <meta name="description" content="Inspect 6 open CC BY 4.0 real image-to-layers split datasets from LayerGrab: original flat images, repainted clean backgrounds, named RGBA layers, and sample.json manifests." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "LayerGrab Open Image-to-Layers Sample Dataset (CC BY 4.0)",
+    "description": "Six real flat images decomposed into named transparent RGBA pixel layers and repainted background plates by LayerGrab, with full bounding-box sample.json manifests.",
+    "url": "https://layergrab.github.io/layergrab-samples/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Organization",
+      "name": "LayerGrab",
+      "url": "https://layergrab.com/"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 1.35rem; margin: 44px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 0.92rem; }
+    .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .thumbs figure { margin: 0; }
+    .thumbs img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .thumbs figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; text-align: center; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; }
+    .card-links { display: flex; gap: 14px; font-size: 0.86rem; }
+    .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+    .guide-list li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .guide-list strong { display: block; margin-bottom: 4px; color: var(--text); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LayerGrab Open Image-to-Layers Samples (CC BY 4.0)</h1>
+      <p>
+        Verify real occlusion-aware image layer separation output with zero login. Every dataset below includes the original flattened image,
+        named transparent RGBA pixel layers, a repainted clean background plate (<code>base.webp</code>), and full bounding-box coordinates
+        in <code>sample.json</code> produced by <a href="https://layergrab.com/">LayerGrab</a> — an AI image layer separation tool with official plugins
+        for Adobe Photoshop and Figma.
+      </p>
+      <div class="hero-links">
+        <a class="btn primary" href="https://layergrab.com/">Try LayerGrab Online</a>
+        <a class="btn" href="https://layergrab.com/image-to-psd">Image to Layered PSD</a>
+        <a class="btn" href="https://layergrab.com/image-to-editable-text-psd">Editable Text PSD (Beta)</a>
+        <a class="btn" href="https://layergrab.com/plugin-for-photoshop">Plugin for Adobe Photoshop</a>
+        <a class="btn" href="https://layergrab.com/figma-plugin">Official Figma Plugin</a>
+        <a class="btn" href="https://github.com/layergrab/layergrab-samples">GitHub Repository</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="samples-heading">
+      <h2 id="samples-heading">6 Verifiable CC BY 4.0 Split Datasets (Flat Original → Repainted Base + Named Layers)</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/ai-desk-illustration/original.webp" alt="AI desk illustration original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/ai-desk-illustration/base.webp" alt="AI desk illustration repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>AI-Generated Desk Illustration</h3>
+          <p class="meta">2352×1760 px · 100 s · 9 foreground RGBA layers + 1 repainted base = 10 layers total</p>
+          <div class="card-links">
+            <a href="./samples/ai-desk-illustration/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/ai-desk-illustration">Browse layers on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/headphones-banner/original.webp" alt="Headphones product banner original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/headphones-banner/base.webp" alt="Headphones product banner repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>Headphones Product Banner</h3>
+          <p class="meta">2720×1536 px · 66 s · 7 foreground RGBA layers + 1 repainted base = 8 layers total</p>
+          <div class="card-links">
+            <a href="./samples/headphones-banner/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/headphones-banner">Browse layers on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/coffee-poster/original.webp" alt="Coffee shop poster original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/coffee-poster/base.webp" alt="Coffee shop poster repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>Coffee Shop Poster</h3>
+          <p class="meta">1760×2368 px · 100 s · 10 foreground RGBA layers + 1 repainted base = 11 layers total</p>
+          <div class="card-links">
+            <a href="./samples/coffee-poster/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/coffee-poster">Browse layers on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/skincare-social-post/original.webp" alt="Skincare social post original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/skincare-social-post/base.webp" alt="Skincare social post repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>Skincare Ecommerce Social Post</h3>
+          <p class="meta">2048×2048 px · 80 s · 7 foreground RGBA layers + 1 repainted base = 8 layers total</p>
+          <div class="card-links">
+            <a href="./samples/skincare-social-post/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/skincare-social-post">Browse layers on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/growth-report-slide/original.webp" alt="Growth report slide original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/growth-report-slide/base.webp" alt="Growth report slide repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>Growth Report Slide</h3>
+          <p class="meta">2560×1600 px · 97 s · 11 foreground RGBA layers + 1 repainted base = 12 layers total</p>
+          <div class="card-links">
+            <a href="./samples/growth-report-slide/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/growth-report-slide">Browse layers on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="./samples/sportswear-flat-lay/original.webp" alt="Sportswear flat-lay photo original flat image" loading="lazy" /><figcaption>Original Flat</figcaption></figure>
+            <figure><img src="./samples/sportswear-flat-lay/base.webp" alt="Sportswear flat-lay photo repainted clean background" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>Sportswear Flat-Lay Photo</h3>
+          <p class="meta">2416×1616 px · 148 s · 15 foreground RGBA layers + 1 repainted base = 16 layers total</p>
+          <div class="card-links">
+            <a href="./samples/sportswear-flat-lay/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/sportswear-flat-lay">Browse layers on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="guides-heading">
+      <h2 id="guides-heading">2027 Measured Workflow Guides &amp; Tool Comparisons</h2>
+      <ul class="guide-list">
+        <li>
+          <strong><a href="https://layergrab.com/blog/split-flat-png-illustration-procreate-affinity">Split Flat PNG for Procreate &amp; Affinity Photo (2027 Guide)</a></strong>
+          <span>Free Cut &amp; Paste, Affinity Inpainting, Canva-linked Decompose Layer, and 8-bit sRGB PSD checklist.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/midjourney-ai-image-to-editable-layers-figma">Midjourney &amp; AI Image to Editable Layers in Figma (2027)</a></strong>
+          <span>6 workflows compared + end-to-end Figma TextNode and RGBA layer walkthrough on headphones-banner.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/canva-magic-layers-alternative">Canva Magic Layers Alternative: 7 Tools Compared (2027)</a></strong>
+          <span>Same-poster layer split test comparing real Photoshop PSD &amp; Figma handoff options.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/layersplit-alternative">LayerSplit Alternative: 4 PSD Layer Splitters Compared</a></strong>
+          <span>Side-by-side specs across LayerGrab, LayerSplit, LayerPSD, and ImageToLayers.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/separate-object-into-layer">Separate One Object into a Clean Layer</a></strong>
+          <span>Extract a single prop, character, product, or headline onto a transparent layer with repainted backdrop.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/ai-info">LayerGrab Structured AI Fact Sheet &amp; Benchmarks</a></strong>
+          <span>Canonical product specs, pricing, limits, and MCP endpoint documentation for developers and AI assistants.</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> by
+      <a href="https://layergrab.com/">LayerGrab</a> · Contact: <a href="mailto:contact@layergrab.com">contact@layergrab.com</a> ·
+      Machine-readable catalog: <a href="./index.json">index.json</a>
+    </footer>
+  </main>
+</body>
+</html>
