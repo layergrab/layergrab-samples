@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LayerGrab — AI 이미지 레이어 분리 CC BY 4.0 공개 샘플 & 벤치마크</title>
+  <meta name="description" content="로그인 없이 확인하는 LayerGrab CC BY 4.0 실제 레이어 분리 샘플 6종. 원본 플랫 이미지, 배경 복원 base.webp, 투명 RGBA 레이어 PSD를 포토샵·피그마·상세페이지·버튜버 작업에 활용하세요." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/ko/" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; }
+    h2 { font-size: 1.3rem; margin: 40px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 0.88rem; }
+    .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .thumbs figure { margin: 0; }
+    .thumbs img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .thumbs figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; text-align: center; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .meta { font-size: 0.84rem; color: var(--muted); margin: 0 0 10px; }
+    .card-links { display: flex; gap: 14px; font-size: 0.85rem; }
+    .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+    .guide-list li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .guide-list strong { display: block; margin-bottom: 4px; color: var(--text); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Languages" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;font-size:0.85rem;"><a class="btn" href="https://layergrab.github.io/layergrab-samples/">English</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/pt/">Português (PT-BR)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/es/">Español (ES)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ja/">日本語 (JA)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ko/">한국어 (KO)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ru/">Русский (RU)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/zh-tw/">繁體中文 (ZH-TW)</a></nav>
+    <header>
+      <h1>AI 이미지 레이어 분리 공개 샘플 (CC BY 4.0)</h1>
+      <p>로그인 없이 실제 AI 레이어 분리 결과물을 직접 검증하세요. 모든 데이터셋에는 원본 이미지, 이름 붙은 투명 RGBA 레이어, 배경이 복원된 <code>base.webp</code>, 좌표 매니페스트 <code>sample.json</code>이 포함됩니다. 제작: <a href="https://layergrab.com/ko">LayerGrab</a>.</p>
+      <div class="hero-links">
+        <a class="btn primary" href="https://layergrab.com/ko">LayerGrab 한국어 페이지</a>
+        <a class="btn" href="https://layergrab.com/ko/vtuber">버튜버 일러스트 파츠 분리 AI</a>
+        <a class="btn" href="https://layergrab.com/ko/detail-page">PSD 없이 상세페이지 수정</a>
+        <a class="btn" href="https://layergrab.com/plugin-for-photoshop">Adobe Photoshop 공식 플러그인</a>
+        <a class="btn" href="https://layergrab.com/figma-plugin">Figma 공식 플러그인</a>
+        <a class="btn" href="https://github.com/layergrab/layergrab-samples">GitHub 샘플 저장소</a>
+      </div>
+    </header>
+    <section>
+      <h2>검증 가능한 CC BY 4.0 실측 샘플 6종 (원본 → 배경 복원 베이스)</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/ai-desk-illustration/original.webp" alt="AI 책상 일러스트 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/ai-desk-illustration/base.webp" alt="AI 책상 일러스트 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>AI 책상 일러스트</h3>
+          <p class="meta">2352×1760 px · 100초 · 전경 9레이어 + 배경 = 총 10레이어</p>
+          <div class="card-links">
+            <a href="../samples/ai-desk-illustration/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/ai-desk-illustration">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/coffee-poster/original.webp" alt="카페 포스터 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/coffee-poster/base.webp" alt="카페 포스터 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>카페 포스터</h3>
+          <p class="meta">1760×2368 px · 100초 · 전경 10레이어 + 배경 = 총 11레이어</p>
+          <div class="card-links">
+            <a href="../samples/coffee-poster/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/coffee-poster">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/headphones-banner/original.webp" alt="헤드폰 제품 배너 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/headphones-banner/base.webp" alt="헤드폰 제품 배너 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>헤드폰 제품 배너</h3>
+          <p class="meta">2720×1536 px · 66초 · 전경 7레이어 + 배경 = 총 8레이어</p>
+          <div class="card-links">
+            <a href="../samples/headphones-banner/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/headphones-banner">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/skincare-social-post/original.webp" alt="스킨케어 소셜 포스트 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/skincare-social-post/base.webp" alt="스킨케어 소셜 포스트 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>스킨케어 소셜 포스트</h3>
+          <p class="meta">2048×2048 px · 80초 · 전경 7레이어 + 배경 = 총 8레이어</p>
+          <div class="card-links">
+            <a href="../samples/skincare-social-post/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/skincare-social-post">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/growth-report-slide/original.webp" alt="실적 보고 슬라이드 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/growth-report-slide/base.webp" alt="실적 보고 슬라이드 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>실적 보고 슬라이드</h3>
+          <p class="meta">2560×1600 px · 97초 · 전경 11레이어 + 배경 = 총 12레이어</p>
+          <div class="card-links">
+            <a href="../samples/growth-report-slide/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/growth-report-slide">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/sportswear-flat-lay/original.webp" alt="스포츠웨어 플랫레이 사진 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/sportswear-flat-lay/base.webp" alt="스포츠웨어 플랫레이 사진 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>스포츠웨어 플랫레이 사진</h3>
+          <p class="meta">2416×1616 px · 148초 · 전경 15레이어 + 배경 = 총 16레이어</p>
+          <div class="card-links">
+            <a href="../samples/sportswear-flat-lay/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/sportswear-flat-lay">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>한국어 핵심 가이드 & 2027 실전 워크플로우</h2>
+      <ul class="guide-list">
+        <li>
+          <strong><a href="https://layergrab.com/ko/detail-page">PSD 없이 이커머스 상세페이지 수정하기</a></strong>
+          <span>플랫 배너·상세페이지에서 텍스트와 상품만 레이어로 분리해 다국어 현지화 및 문구 수정.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/ko/vtuber">버튜버(Live2D) 일러스트 파츠 분리 AI</a></strong>
+          <span>캐릭터 일러스트를 머리·얼굴·의상·소품 레이어로 분리해 리깅 준비 시간 단축.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/split-flat-png-illustration-procreate-affinity">Procreate & Affinity Photo용 플랫 PNG 레이어 분리 (2027)</a></strong>
+          <span>합쳐진 일러스트를 8-bit sRGB PSD로 분리하고 Cut & Paste 구멍 문제 해결.</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/prep-ai-art-dtf-print-on-demand-layers">DTF 티셔츠·Printful 굿즈 인쇄용 AI 아트 레이어 전처리 (2027)</a></strong>
+          <span>실측 Alpha 채널 분석, Upscayl 유효 PPI 계산 및 화이트 헤일로 예방 체크리스트.</span>
+        </li>
+      </ul>
+    </section>
+    <footer>
+      CC BY 4.0 · <a href="https://layergrab.com/ko">LayerGrab</a> · <a href="https://layergrab.com/">layergrab.com</a> · <a href="../index.json">index.json</a>
+    </footer>
+  </main>
+</body>
+</html>
