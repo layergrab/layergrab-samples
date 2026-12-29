@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LayerGrab — AI 圖片拆圖層 CC BY 4.0 公開實測樣本庫與 PSD 分層指南</title>
+  <meta name="description" content="免登入驗證 6 套 CC BY 4.0 真實 AI 圖片拆圖層資料集：含扁平原圖、自動補齊的乾淨背景 base.webp 與獨立透明 RGBA 圖層，適用 Photoshop、Figma、Procreate 與 DTF 印花。" />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/zh-tw/" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; }
+    h2 { font-size: 1.3rem; margin: 40px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 0.88rem; }
+    .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .thumbs figure { margin: 0; }
+    .thumbs img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .thumbs figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; text-align: center; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .meta { font-size: 0.84rem; color: var(--muted); margin: 0 0 10px; }
+    .card-links { display: flex; gap: 14px; font-size: 0.85rem; }
+    .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+    .guide-list li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .guide-list strong { display: block; margin-bottom: 4px; color: var(--text); }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Languages" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;font-size:0.85rem;"><a class="btn" href="https://layergrab.github.io/layergrab-samples/">English</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/pt/">Português (PT-BR)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/es/">Español (ES)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ja/">日本語 (JA)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ko/">한국어 (KO)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/ru/">Русский (RU)</a><a class="btn" href="https://layergrab.github.io/layergrab-samples/zh-tw/">繁體中文 (ZH-TW)</a></nav>
+    <header>
+      <h1>AI 圖片拆圖層 CC BY 4.0 公開實測樣本庫</h1>
+      <p>免註冊即可直接檢視真實的遮擋補全拆層輸出。以下每套資料集皆提供原始扁平圖、已命名的透明 RGBA 圖層、自動重繪背景（<code>base.webp</code>）與完整座標檔 <code>sample.json</code>，由以下工具生成： <a href="https://layergrab.com/zh-tw">LayerGrab</a>.</p>
+      <div class="hero-links">
+        <a class="btn primary" href="https://layergrab.com/zh-tw">前往 LayerGrab 繁體中文站</a>
+        <a class="btn" href="https://layergrab.com/image-to-psd">圖片轉可編輯 PSD 圖層</a>
+        <a class="btn" href="https://layergrab.com/image-to-editable-text-psd">可編輯文字 PSD (Text & SVG Beta)</a>
+        <a class="btn" href="https://layergrab.com/plugin-for-photoshop">Adobe Photoshop 官方外掛</a>
+        <a class="btn" href="https://layergrab.com/figma-plugin">Figma 官方外掛</a>
+        <a class="btn" href="https://github.com/layergrab/layergrab-samples">GitHub 公開樣本庫</a>
+      </div>
+    </header>
+    <section>
+      <h2>6 套可獨立復驗的 CC BY 4.0 實測資料集（原始扁平圖 → 自動重繪背景）</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/ai-desk-illustration/original.webp" alt="AI 生成的書桌插畫 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/ai-desk-illustration/base.webp" alt="AI 生成的書桌插畫 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>AI 生成的書桌插畫</h3>
+          <p class="meta">2352×1760 px · 100 秒 · 9 個前景圖層 + 重繪底圖 = 共 10 層</p>
+          <div class="card-links">
+            <a href="../samples/ai-desk-illustration/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/ai-desk-illustration">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/coffee-poster/original.webp" alt="咖啡店海報 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/coffee-poster/base.webp" alt="咖啡店海報 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>咖啡店海報</h3>
+          <p class="meta">1760×2368 px · 100 秒 · 10 個前景圖層 + 重繪底圖 = 共 11 層</p>
+          <div class="card-links">
+            <a href="../samples/coffee-poster/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/coffee-poster">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/headphones-banner/original.webp" alt="耳機產品橫幅 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/headphones-banner/base.webp" alt="耳機產品橫幅 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>耳機產品橫幅</h3>
+          <p class="meta">2720×1536 px · 66 秒 · 7 個前景圖層 + 重繪底圖 = 共 8 層</p>
+          <div class="card-links">
+            <a href="../samples/headphones-banner/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/headphones-banner">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/skincare-social-post/original.webp" alt="護膚品社群貼文 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/skincare-social-post/base.webp" alt="護膚品社群貼文 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>護膚品社群貼文</h3>
+          <p class="meta">2048×2048 px · 80 秒 · 7 個前景圖層 + 重繪底圖 = 共 8 層</p>
+          <div class="card-links">
+            <a href="../samples/skincare-social-post/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/skincare-social-post">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/growth-report-slide/original.webp" alt="業績報告簡報 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/growth-report-slide/base.webp" alt="業績報告簡報 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>業績報告簡報</h3>
+          <p class="meta">2560×1600 px · 97 秒 · 11 個前景圖層 + 重繪底圖 = 共 12 層</p>
+          <div class="card-links">
+            <a href="../samples/growth-report-slide/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/growth-report-slide">GitHub</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumbs">
+            <figure><img src="../samples/sportswear-flat-lay/original.webp" alt="運動服飾平拍照片 original" loading="lazy" /><figcaption>Original</figcaption></figure>
+            <figure><img src="../samples/sportswear-flat-lay/base.webp" alt="運動服飾平拍照片 repainted base" loading="lazy" /><figcaption>Repainted Base</figcaption></figure>
+          </div>
+          <h3>運動服飾平拍照片</h3>
+          <p class="meta">2416×1616 px · 148 秒 · 15 個前景圖層 + 重繪底圖 = 共 16 層</p>
+          <div class="card-links">
+            <a href="../samples/sportswear-flat-lay/sample.json">sample.json</a>
+            <a href="https://github.com/layergrab/layergrab-samples/tree/main/samples/sportswear-flat-lay">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>繁體中文入口 & 2027 實戰指南</h2>
+      <ul class="guide-list">
+        <li>
+          <strong><a href="https://layergrab.com/zh-tw">AI 圖片拆圖層線上工具（繁體中文）</a></strong>
+          <span>單圖最多拆出 16 個獨立透明圖層與補齊背景，匯出 PNG、ZIP、分層 PSD 與可編輯 SVG。</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/prep-ai-art-dtf-print-on-demand-layers">扁平 AI 畫作轉 DTF / Printful 印前無白邊實戰指南（2027）</a></strong>
+          <span>coffee-poster 實測 Alpha 像素統計、Upscayl 有效寬度 PPI 放大算法與 sRGB 檢核表。</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/split-flat-png-illustration-procreate-affinity">把扁平 PNG 插畫拆回獨立圖層匯入 Procreate 與 Affinity Photo（2027）</a></strong>
+          <span>8-bit sRGB PSD 匯入規範、Cut & Paste 破洞痛點與誠實技術邊界。</span>
+        </li>
+        <li>
+          <strong><a href="https://layergrab.com/blog/midjourney-ai-image-to-editable-layers-figma">Midjourney / AI 扁平圖轉 Figma 可編輯圖層：6 套工作流橫評（2027）</a></strong>
+          <span>區分可移動 RGBA 圖層與原生 Figma TextNode，附 headphones-banner 完整拆解。</span>
+        </li>
+      </ul>
+    </section>
+    <footer>
+      CC BY 4.0 · <a href="https://layergrab.com/zh-tw">LayerGrab</a> · <a href="https://layergrab.com/">layergrab.com</a> · <a href="../index.json">index.json</a>
+    </footer>
+  </main>
+</body>
+</html>
