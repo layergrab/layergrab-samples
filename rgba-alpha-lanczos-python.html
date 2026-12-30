@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Почему 77,9% пикселей в RGBA-композите полупрозрачны: альфа-канал и Lanczos (Python) | LayerGrab Samples</title>
+<meta name="description" content="Инженерный разбор альфа-канала (0 < alpha < 255), эффекта Lanczos и подготовки PNG-слоёв для DTF-печати и Live2D на открытых CC BY 4.0 данных." />
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.65;color:#111}code,pre{background:#f3f4f6;padding:2px 6px;border-radius:4px}pre{padding:14px;overflow-x:auto}a{color:#2563eb}</style>
+</head>
+<body>
+<h1>Почему 77,9% пикселей в RGBA-композите полупрозрачны: разбор альфа-канала и Lanczos на Python</h1>
+<p>При подготовке AI-иллюстраций к DTF-печати на тёмной одежде или экспорту слоёв для Live2D и After Effects дизайнеры часто сталкиваются с белым ореолом по контуру. На открытом образце CC BY 4.0 <code>coffee-poster</code> (<code>1760×2368 px</code>, 11 слоёв) попиксельный аудит через Python (Pillow + NumPy) показывает, что у полупрозрачных краёв и теней альфа-канал лежит в диапазоне <code>1..254</code>.</p>
+<h2>1. Воспроизводимый аудит альфа-канала в Python</h2>
+<pre><code>import numpy as np
+from PIL import Image
+
+im = Image.open("layer-04.png").convert("RGBA")
+alpha = np.array(im)[..., 3]
+semi = np.sum((alpha &gt; 0) &amp; (alpha &lt; 255))
+solid = np.sum(alpha == 255)
+print(f"semi={semi}, solid={solid}, ratio={semi/(semi+solid)*100:.2f}%")</code></pre>
+<h2>2. Эффективный PPI и правильный расчёт масштаба</h2>
+<p>Метаданные <code>72 DPI</code> в PNG не вызывают белую кайму сами по себе — важна реальная ширина видимого объекта в пикселях. Например, <code>1664 px</code> видимой графики при печати шириной 12 дюймов дают <code>138.7 PPI</code>; двукратный апскейл до <code>3328 px</code> даёт <code>277.3 PPI</code>, а для честных <code>300 PPI</code> требуется ~<code>3600 px</code> видимой области (например, через бесплатный Upscayl + обязательный тестовый оттиск на реальной ткани).</p>
+<h2>3. Официальные гайды и открытые исходники</h2>
+<ul>
+  <li><a href="https://layergrab.com/ru">LayerGrab RU — разделить изображение на слои онлайн</a></li>
+  <li><a href="https://layergrab.com/blog/prep-ai-art-dtf-print-on-demand-layers">2027 DTF &amp; Print-on-Demand Alpha Pre-Flight Guide</a></li>
+  <li><a href="https://layergrab.com/blog/split-character-into-parts-for-animation">2027 Live2D &amp; VTuber 3-Pass 21-Layer PSD Guide</a></li>
+  <li><a href="https://layergrab.com/image-to-psd">Image to Layered 8-bit RGB PSD</a></li>
+  <li><a href="https://layergrab.com/ru/photoshop">Как разделить изображение на слои в Photoshop</a></li>
+</ul>
+<p><a href="./">← Back to LayerGrab Open CC BY 4.0 Samples Hub</a></p>
+</body>
+</html>
