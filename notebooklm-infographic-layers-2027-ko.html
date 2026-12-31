@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>NotebookLM 및 AI 인포그래픽을 PowerPoint·Figma·Photoshop 편집 가능 레이어로 분리하는 법 (2027 가이드)</title>
+  <meta name="description" content="평면 NotebookLM·AI 인포그래픽 PNG를 PowerPoint, Figma, PSD 편집 레이어로 분리: 5가지 워크플로 비교, 2560x1600 12레이어 실측(97초, MAE 1.68%) 및 PowerPoint SVG 제한 정리." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/notebooklm-infographic-layers-2027-ko.html" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 14px; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: #cfd6e6; }
+    a { color: var(--accent); }
+    figure { margin: 22px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="font-size:0.85rem;color:#9aa4b8;">LayerGrab Open Benchmark · 2026-12-31 · <a href="https://layergrab.github.io/layergrab-samples/" rel="noopener">All Open Samples</a></p>
+    <h1>NotebookLM 및 AI 인포그래픽을 PowerPoint·Figma·Photoshop 편집 가능 레이어로 분리하는 법 (2027 가이드)</h1>
+    <p>Google NotebookLM과 AI 인포그래픽 도구는 제목, KPI 카드, 배지, 막대 차트를 한 장의 평면 이미지로 합쳐 버립니다. 다중 페이지 .pptx 변환기와 그리드 배경을 살리는 레이어 분해 중 무엇을 선택해야 할지 실측 수치로 비교했습니다.</p>
+
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/1-hero-flat-infographic-to-12-layers.jpg" alt="12-layer decomposition of 2560x1600 flat executive infographic slide into 11 foreground RGBA layers and 1 repainted base" />
+      <figcaption>Measured run: growth-report-slide (2560x1600, 97 s, 11 foreground RGBA layers + 1 repainted base.webp, MAE 1.68%).</figcaption>
+    </figure>
+
+    <h2>1. 그리드·글로우 배경에서 단색 가리기 박스가 티가 나는 이유</h2>
+    <p>CC BY 4.0 공개 테스트 슬라이드(growth-report-slide, 2560x1600, 4,096,000 px — NotebookLM 직접 생성물이 아닌 동일 구조 검증 샘플)의 배경은 미세한 그리드와 우측 상단 블루 방사형 글로우(RGB [5,17,36]~[44,62,106])로 구성됩니다. 분기 수정 대상 3개(L05 ARR 카드, L08 +42% 배지, L09 차트)만 옮겨도 1,075,289 px(전체 26.25%)의 빈 구멍이 생기며 PowerPoint 단색 도형은 경계선이 드러납니다.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/2-why-solid-patching-fails-grid-glow-audit.jpg" alt="Pixel audit comparing 1,075,289 px naive holes and solid PowerPoint patches against repainted dark-grid base" />
+      <figcaption>Measured hole area (1,075,289 px / 26.25%) vs. continuous dark-grid repainted base.webp.</figcaption>
+    </figure>
+
+    <h2>2. 12레이어 실측 데이터 및 .pptx 직접 미지원 안내</h2>
+    <p>LayerGrab 표준 전체 분리는 97초 만에 전경 RGBA 11개 + 복원된 base.webp 1개(총 12레이어, 재합성 MAE 4.28/255 = 1.68%)를 생성했습니다 [Measured run]. 명확한 한계: LayerGrab은 .pptx를 직접 내보내지 않습니다. 10~50페이지 NotebookLM PDF나 기밀 문서는 브라우저 로컬 무료 OCR(DeckEdit, 50페이지/30MB)이나 Codia AI NoteSlide(월 5크레딧 무료, Starter $20/월)가 유리합니다 [Vendor docs]. Canva Pro(미국 $18/월 또는 연 $144)는 Grab Text를 지원하지만 네이티브 .psd는 내보내지 못합니다 [Vendor docs].</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/3-q3-to-q4-live-infographic-rebuild-demo.jpg" alt="Three-panel progression showing flat slide, measured independent KPI layer shift, and illustrative Q4 simulation" />
+      <figcaption>Panels 1-2: Measured run (independent L05/L08 mobility). Panel 3: Illustrative programmatic simulation (not a real client project).</figcaption>
+    </figure>
+
+    <h2>3. 안전한 PowerPoint 하이브리드 재구성 및 SVG 도형 변환 한계</h2>
+    <p>PowerPoint에서 SVG '도형으로 변환'을 눌러도 텍스트 편집, 폰트 유지, 그룹 구조는 보장되지 않습니다 [Vendor docs]. <textPath>, 중첩 <tspan>, 임베디드 폰트 무시, 깊은 <g> 분해 문제가 발생합니다. 안전한 하이브리드 방법은 복원된 base를 슬라이드 배경으로 고정하고, 고정 KPI 카드는 투명 PNG로, 단순 아이콘만 SVG(또는 Inkscape .emf)로 넣은 뒤 수정 텍스트와 차트는 PowerPoint 네이티브로 작성하는 것입니다. Photoshop과 Figma에서는 Text & SVG (Beta)(Basic 50cr / Premium 40cr 정액)로 편집 가능 Type 레이어(숨김 Raster Backup 포함)와 Figma TextNode를 바로 얻을 수 있습니다.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/6-text-svg-beta-live-edit-and-ppt-svg-limits.jpg" alt="LayerGrab Text and SVG Beta architecture alongside PowerPoint SVG Convert to Shape limits" />
+      <figcaption>Text &amp; SVG (Beta) editable Photoshop/Figma architecture vs. documented PowerPoint SVG Convert-to-Shape limits.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>고지: LayerGrab(layergrab.com)에서 작성한 가이드입니다. 그림 3의 Q4 리디자인은 실측 레이어 기반 프로그램 시뮬레이션이며 실제 고객 납품 사례가 아닙니다. 신규 계정은 웹과 플러그인에서 각 1회 무료 One layer 분리를 제공합니다.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers" rel="noopener">2027 전체 가이드: NotebookLM·AI 인포그래픽 편집 레이어 분리</a></li>
+      <li><a href="https://layergrab.com/ko" rel="noopener">LayerGrab 한국어 공식 페이지</a></li>
+      <li><a href="https://layergrab.com/image-to-editable-text-psd" rel="noopener">LayerGrab Text & SVG (Beta) 편집 가능 텍스트</a></li>
+      <li><a href="https://layergrab.com/figma-plugin" rel="noopener">Figma용 LayerGrab 플러그인</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop" rel="noopener">Adobe Photoshop용 LayerGrab 플러그인</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
