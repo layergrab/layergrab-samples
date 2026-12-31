@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>NotebookLM・AIインフォグラフィックをPowerPoint・Figma・Photoshop用レイヤーに分解する方法（2027年ガイド）</title>
+  <meta name="description" content="平面のNotebookLMやAIインフォグラフィックPNGを編集可能なレイヤーへ分離：5つの手法比較、2560x1600実測12レイヤー（97秒・MAE 1.68%）、PowerPoint SVG変換の制約を解説。" />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/notebooklm-infographic-layers-2027-ja.html" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 14px; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: #cfd6e6; }
+    a { color: var(--accent); }
+    figure { margin: 22px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="font-size:0.85rem;color:#9aa4b8;">LayerGrab Open Benchmark · 2026-12-31 · <a href="https://layergrab.github.io/layergrab-samples/" rel="noopener">All Open Samples</a></p>
+    <h1>NotebookLM・AIインフォグラフィックをPowerPoint・Figma・Photoshop用レイヤーに分解する方法（2027年ガイド）</h1>
+    <p>Google NotebookLMやAIインフォグラフィック生成ツールは、見出し・KPIカード・バッジ・棒グラフを1枚の平面PNGに焼き込みます。複数ページPDF向けの直接.pptx変換と、グリッド背景を壊さないレイヤー分解の使い分けを実測データで整理しました。</p>
+
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/1-hero-flat-infographic-to-12-layers.jpg" alt="12-layer decomposition of 2560x1600 flat executive infographic slide into 11 foreground RGBA layers and 1 repainted base" />
+      <figcaption>Measured run: growth-report-slide (2560x1600, 97 s, 11 foreground RGBA layers + 1 repainted base.webp, MAE 1.68%).</figcaption>
+    </figure>
+
+    <h2>1. 単色ボックスの塗りつぶしがグリッド・発光背景で破綻する理由</h2>
+    <p>CC BY 4.0公開サンプル（growth-report-slide、2560x1600・4,096,000 px ※NotebookLM実出力ではなく同構造の検証用スライド）では、背景が幾何学グリッドと右上の青色放射グラデーション（RGB [5,17,36]〜[44,62,106]）で構成されています。四半期更新の3要素（L05 ARRカード・L08 +42%バッジ・L09棒グラフ）を動かすだけで1,075,289 px（面積比26.25%）の欠損が生じ、PowerPointの単色四角形では継ぎ目が目立ちます。</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/2-why-solid-patching-fails-grid-glow-audit.jpg" alt="Pixel audit comparing 1,075,289 px naive holes and solid PowerPoint patches against repainted dark-grid base" />
+      <figcaption>Measured hole area (1,075,289 px / 26.25%) vs. continuous dark-grid repainted base.webp.</figcaption>
+    </figure>
+
+    <h2>2. 実測12レイヤー分解データと.pptx非対応の正直な境界線</h2>
+    <p>LayerGrab標準フル分割は97秒で完了し、前景RGBA 11レイヤー＋再描画済み背景base.webp 1枚（計12レイヤー、再合成MAE 4.28/255＝1.68%）を出力しました [Measured run]。重要な制約として、LayerGrabは.pptxを直接出力しません。10〜50ページのNotebookLM PDFや機密資料は、ブラウザ完結の無料ローカルOCR（DeckEdit：最大50ページ/30MB）やCodia AI NoteSlide（無料5クレジット/月、Starter $20/月）が適しています [Vendor docs]。Canva Pro（米国$18/月・年払$144）はGrab Text対応ですがネイティブ.psdは出力不可です [Vendor docs]。</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/3-q3-to-q4-live-infographic-rebuild-demo.jpg" alt="Three-panel progression showing flat slide, measured independent KPI layer shift, and illustrative Q4 simulation" />
+      <figcaption>Panels 1-2: Measured run (independent L05/L08 mobility). Panel 3: Illustrative programmatic simulation (not a real client project).</figcaption>
+    </figure>
+
+    <h2>3. PowerPoint安全ハイブリッド手順と「図形に変換（SVG）」の注意点</h2>
+    <p>PowerPointでSVGを「図形に変換」しても、テキスト編集・フォント保持・グループ構造は保証されません [Vendor docs]。<textPath>やネスト<tspan>の崩れ、埋め込みフォント無視、深い<g>の細分化が起きます。安全なハイブリッド手順は、再描画済みbaseをスライド背景に固定し、固定カードは透過PNG、単純アイコンのみSVG（またはInkscape経由.emf）、数値変更テキストと棒グラフはPowerPointネイティブで再構築することです。PhotoshopとFigmaではText & SVG (Beta)（一律50cr Basic / 40cr Premium）が編集可能Typeレイヤー（非表示Raster Backup付）とFigma TextNodeを生成します。</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/6-text-svg-beta-live-edit-and-ppt-svg-limits.jpg" alt="LayerGrab Text and SVG Beta architecture alongside PowerPoint SVG Convert to Shape limits" />
+      <figcaption>Text &amp; SVG (Beta) editable Photoshop/Figma architecture vs. documented PowerPoint SVG Convert-to-Shape limits.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>開示：LayerGrab（layergrab.com）による公開記事です。図3右パネルのQ4版は実測レイヤー上のプログラム検証デモであり、実案件納品物ではありません。新規アカウントはWebとプラグインで各1回無料のOne layer分割を試せます。</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers" rel="noopener">2027年完全ガイド：NotebookLM・AIインフォグラフィックのレイヤー編集</a></li>
+      <li><a href="https://layergrab.com/ja" rel="noopener">LayerGrab 日本語トップページ</a></li>
+      <li><a href="https://layergrab.com/image-to-editable-text-psd" rel="noopener">LayerGrab Text & SVG (Beta) 編集可能テキスト</a></li>
+      <li><a href="https://layergrab.com/figma-plugin" rel="noopener">Figma用 LayerGrab プラグイン</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop" rel="noopener">Adobe Photoshop用 LayerGrab プラグイン</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
