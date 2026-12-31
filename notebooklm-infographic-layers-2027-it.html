@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>Come Modificare Infografiche NotebookLM e IA in Livelli per PowerPoint, Figma e Photoshop (2027)</title>
+  <meta name="description" content="Trasforma infografiche piatte di NotebookLM o IA in livelli modificabili per PowerPoint, Figma e PSD: 5 flussi, test misurato 12 livelli (97 s, MAE 1,68%) e limiti SVG." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/notebooklm-infographic-layers-2027-it.html" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 14px; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: #cfd6e6; }
+    a { color: var(--accent); }
+    figure { margin: 22px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="font-size:0.85rem;color:#9aa4b8;">LayerGrab Open Benchmark · 2026-12-31 · <a href="https://layergrab.github.io/layergrab-samples/" rel="noopener">All Open Samples</a></p>
+    <h1>Come Modificare Infografiche NotebookLM e IA in Livelli per PowerPoint, Figma e Photoshop (2027)</h1>
+    <p>Google NotebookLM e i generatori di infografiche IA bloccano titoli, schede KPI, badge e grafici in un unico PNG piatto. Ecco come scegliere tra convertitori diretti .pptx e separazione in livelli puliti per PowerPoint, Figma e Photoshop.</p>
+
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/1-hero-flat-infographic-to-12-layers.jpg" alt="12-layer decomposition of 2560x1600 flat executive infographic slide into 11 foreground RGBA layers and 1 repainted base" />
+      <figcaption>Measured run: growth-report-slide (2560x1600, 97 s, 11 foreground RGBA layers + 1 repainted base.webp, MAE 1.68%).</figcaption>
+    </figure>
+
+    <h2>1. Perche le coperture a tinta unita falliscono su sfondi con griglia e bagliore</h2>
+    <p>Nella nostra slide executive aperta CC BY 4.0 (growth-report-slide, 2560x1600, 4.096.000 px — mockup illustrativo, non generato da NotebookLM), lo sfondo combina una griglia geometrica e un bagliore radiale blu (RGB [5,17,36]–[44,62,106]). Spostare o nascondere tre blocchi trimestrali (scheda ARR L05, badge +42% L08 e grafico L09) lascia 1.075.289 px (26,25% della slide) di vuoti impossibili da coprire con un rettangolo piatto in PowerPoint.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/2-why-solid-patching-fails-grid-glow-audit.jpg" alt="Pixel audit comparing 1,075,289 px naive holes and solid PowerPoint patches against repainted dark-grid base" />
+      <figcaption>Measured hole area (1,075,289 px / 26.25%) vs. continuous dark-grid repainted base.webp.</figcaption>
+    </figure>
+
+    <h2>2. Test misurato su 12 livelli e limite trasparente sul formato .pptx</h2>
+    <p>Una separazione completa LayerGrab ha impiegato 97 secondi producendo 11 livelli RGBA in primo piano piu 1 sfondo base.webp ridipinto (12 livelli totali; MAE di ricomposizione = 4,28/255 ovvero 1,68%) [Measured run]. Nota trasparente: LayerGrab NON esporta direttamente in .pptx. Per PDF NotebookLM di 10–50 pagine o file riservati, usa DeckEdit (OCR locale gratuito nel browser, fino a 50 pagine / 30 MB) o Codia AI NoteSlide (5 crediti/mese gratis; Starter $20/mese) [Vendor docs]. Canva Pro ($18/mese o $144/anno USA) offre Grab Text ma nessun .psd multilivello [Vendor docs].</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/3-q3-to-q4-live-infographic-rebuild-demo.jpg" alt="Three-panel progression showing flat slide, measured independent KPI layer shift, and illustrative Q4 simulation" />
+      <figcaption>Panels 1-2: Measured run (independent L05/L08 mobility). Panel 3: Illustrative programmatic simulation (not a real client project).</figcaption>
+    </figure>
+
+    <h2>3. Flusso ibrido sicuro in PowerPoint e limiti di Converti in forma (SVG)</h2>
+    <p>Applicare Converti in forma a un file .svg in Microsoft PowerPoint NON garantisce testo modificabile, font fedeli o gruppi integri [Vendor docs]: <textPath> e <tspan> annidati possono trasformarsi in tracciati, i font incorporati vengono ignorati e i gruppi <g> profondi si frammentano. Ricetta ibrida sicura: imposta la base ridipinta come Sfondo diapositiva, inserisci le schede invariate come PNG trasparenti, converti solo badge semplici (oppure usa .emf da Inkscape) e ricostruisci testi modificati e grafici nativamente in PowerPoint. In Photoshop e Figma, Text & SVG (Beta) (50 cr Basic / 40 cr Premium) genera livelli Type modificabili (con Raster Backup nascosto) e TextNode Figma nativi.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/6-text-svg-beta-live-edit-and-ppt-svg-limits.jpg" alt="LayerGrab Text and SVG Beta architecture alongside PowerPoint SVG Convert to Shape limits" />
+      <figcaption>Text &amp; SVG (Beta) editable Photoshop/Figma architecture vs. documented PowerPoint SVG Convert-to-Shape limits.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>Trasparenza: Pubblicato da LayerGrab (layergrab.com). Il pannello Q4 in Figura 3 e una simulazione programmatica illustrativa sui livelli misurati, non un progetto cliente reale. Ogni nuovo account include 1 separazione gratuita One layer sul web + 1 nei plugin.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers" rel="noopener">Guida completa 2027: Modificare infografiche NotebookLM e IA in livelli</a></li>
+      <li><a href="https://layergrab.com/image-to-psd" rel="noopener">LayerGrab PNG in PSD multilivello</a></li>
+      <li><a href="https://layergrab.com/image-to-editable-text-psd" rel="noopener">LayerGrab Text & SVG (Beta) testo modificabile</a></li>
+      <li><a href="https://layergrab.com/figma-plugin" rel="noopener">Plugin LayerGrab per livelli modificabili in Figma</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop" rel="noopener">Plugin LayerGrab per Adobe Photoshop</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
