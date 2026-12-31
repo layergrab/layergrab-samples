@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>Как разобрать инфографику NotebookLM и ИИ на редактируемые слои для PowerPoint, Figma и Photoshop (2027)</title>
+  <meta name="description" content="Разделение плоской инфографики NotebookLM или ИИ на слои для PowerPoint, Figma и PSD: 5 рабочих процессов, реальный тест 12 слоев (97 с, MAE 1,68%) и ограничения SVG в PowerPoint." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/notebooklm-infographic-layers-2027-ru.html" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 14px; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: #cfd6e6; }
+    a { color: var(--accent); }
+    figure { margin: 22px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="font-size:0.85rem;color:#9aa4b8;">LayerGrab Open Benchmark · 2026-12-31 · <a href="https://layergrab.github.io/layergrab-samples/" rel="noopener">All Open Samples</a></p>
+    <h1>Как разобрать инфографику NotebookLM и ИИ на редактируемые слои для PowerPoint, Figma и Photoshop (2027)</h1>
+    <p>Google NotebookLM и генераторы ИИ-инфографики склеивают заголовки, KPI-карточки, бейджи и диаграммы в плоский PNG. Разбираем, когда выбирать прямые конвертеры в .pptx, а когда — семантическую разбивку на слои с восстановлением сетки и градиента.</p>
+
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/1-hero-flat-infographic-to-12-layers.jpg" alt="12-layer decomposition of 2560x1600 flat executive infographic slide into 11 foreground RGBA layers and 1 repainted base" />
+      <figcaption>Measured run: growth-report-slide (2560x1600, 97 s, 11 foreground RGBA layers + 1 repainted base.webp, MAE 1.68%).</figcaption>
+    </figure>
+
+    <h2>1. Почему сплошные прямоугольники ломают фоны с сеткой и свечением</h2>
+    <p>В нашем открытом тестовом слайде CC BY 4.0 (growth-report-slide, 2560x1600, 4 096 000 px — иллюстративный макет, не сгенерированный в NotebookLM) фон сочетает сетку и синее радиальное свечение (RGB [5,17,36]–[44,62,106]). Сдвиг или скрытие трех квартальных блоков (карточка ARR L05, бейдж +42% L08 и график L09) открывает 1 075 289 px (26,25% слайда) пустых дыр, где сплошные плашки PowerPoint оставляют грубые стыки.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/2-why-solid-patching-fails-grid-glow-audit.jpg" alt="Pixel audit comparing 1,075,289 px naive holes and solid PowerPoint patches against repainted dark-grid base" />
+      <figcaption>Measured hole area (1,075,289 px / 26.25%) vs. continuous dark-grid repainted base.webp.</figcaption>
+    </figure>
+
+    <h2>2. Реальный тест 12 слоев и честные границы формата .pptx</h2>
+    <p>Стандартная разбивка LayerGrab заняла 97 секунд и выдала 11 именованных RGBA-слоев переднего плана + 1 перерисованный фон base.webp (12 слоев; MAE обратной сборки = 4,28/255 или 1,68%) [Measured run]. Важно: LayerGrab НЕ экспортирует .pptx напрямую. Для многостраничных PDF из NotebookLM (10–50 слайдов) или конфиденциальных файлов лучше локальный бесплатный браузерный OCR DeckEdit (до 50 стр. / 30 МБ) или Codia AI NoteSlide (5 бесплатных кредитов/мес, Starter $20/мес) [Vendor docs]. Canva Pro ($18/мес или $144/год США) предлагает Grab Text, но не экспортирует многослойный .psd [Vendor docs].</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/3-q3-to-q4-live-infographic-rebuild-demo.jpg" alt="Three-panel progression showing flat slide, measured independent KPI layer shift, and illustrative Q4 simulation" />
+      <figcaption>Panels 1-2: Measured run (independent L05/L08 mobility). Panel 3: Illustrative programmatic simulation (not a real client project).</figcaption>
+    </figure>
+
+    <h2>3. Безопасная гибридная сборка в PowerPoint и ограничения SVG -> Преобразовать в фигуру</h2>
+    <p>Команда «Преобразовать в фигуру» для SVG в Microsoft PowerPoint НЕ гарантирует редактируемый текст, точные шрифты и целостность групп [Vendor docs]: <textPath> и вложенные <tspan> могут превращаться в кривые, встроенные шрифты игнорируются, а глубокие <g> распадаются. Безопасная схема: закрепите восстановленный base как Фон слайда, добавьте неизменные KPI-карточки как прозрачные PNG, конвертируйте лишь простые иконки (или используйте .emf через Inkscape), а обновленный текст и графики соберите нативно. Для Photoshop и Figma режим Text & SVG (Beta) (50 кр. Basic / 40 кр. Premium) дает живые слои Type (со скрытым Raster Backup) и нативные Figma TextNode.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/6-text-svg-beta-live-edit-and-ppt-svg-limits.jpg" alt="LayerGrab Text and SVG Beta architecture alongside PowerPoint SVG Convert to Shape limits" />
+      <figcaption>Text &amp; SVG (Beta) editable Photoshop/Figma architecture vs. documented PowerPoint SVG Convert-to-Shape limits.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>Раскрытие: Опубликовано командой LayerGrab (layergrab.com). Панель Q4 на рис. 3 — программная симуляция на реальных слоях, а не клиентский проект. Каждый новый аккаунт получает 1 бесплатное разделение One layer в вебе + 1 в плагинах.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers" rel="noopener">Полное руководство 2027: Редактирование инфографики NotebookLM и ИИ по слоям</a></li>
+      <li><a href="https://layergrab.com/ru" rel="noopener">LayerGrab — официальная русская страница</a></li>
+      <li><a href="https://layergrab.com/image-to-editable-text-psd" rel="noopener">LayerGrab Text & SVG (Beta) — редактируемый текст</a></li>
+      <li><a href="https://layergrab.com/figma-plugin" rel="noopener">Плагин LayerGrab для редактируемых слоев в Figma</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop" rel="noopener">Плагин LayerGrab для Adobe Photoshop</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
