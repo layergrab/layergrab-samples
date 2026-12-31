@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>Modifier une Infographie NotebookLM ou IA en Calques pour PowerPoint, Figma et Photoshop (2027)</title>
+  <meta name="description" content="Transformez une infographie plate NotebookLM ou IA en calques editables pour PowerPoint, Figma et PSD : 5 methodes, test mesure 12 calques (97 s, MAE 1,68 %) et limites SVG." />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/notebooklm-infographic-layers-2027-fr.html" />
+  <style>
+    :root { --bg: #0b0d12; --card: #131722; --border: #23293a; --text: #eef1f7; --muted: #9aa4b8; --accent: #6ea8fe; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; }
+    main { max-width: 860px; margin: 0 auto; padding: 44px 20px 80px; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 14px; }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: #cfd6e6; }
+    a { color: var(--accent); }
+    figure { margin: 22px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="font-size:0.85rem;color:#9aa4b8;">LayerGrab Open Benchmark · 2026-12-31 · <a href="https://layergrab.github.io/layergrab-samples/" rel="noopener">All Open Samples</a></p>
+    <h1>Modifier une Infographie NotebookLM ou IA en Calques pour PowerPoint, Figma et Photoshop (2027)</h1>
+    <p>Google NotebookLM et les generateurs d'infographies IA figent titres, cartes KPI, badges et graphiques dans un PNG plat. Voici comment choisir entre convertisseurs directs .pptx et separation en calques propres pour PowerPoint, Figma et Photoshop.</p>
+
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/1-hero-flat-infographic-to-12-layers.jpg" alt="12-layer decomposition of 2560x1600 flat executive infographic slide into 11 foreground RGBA layers and 1 repainted base" />
+      <figcaption>Measured run: growth-report-slide (2560x1600, 97 s, 11 foreground RGBA layers + 1 repainted base.webp, MAE 1.68%).</figcaption>
+    </figure>
+
+    <h2>1. Pourquoi les rectangles opaques cassent les fonds a grille et halo</h2>
+    <p>Sur notre diapositive executive ouverte CC BY 4.0 (growth-report-slide, 2560x1600, 4 096 000 px — maquette illustrative, non generee par NotebookLM), l'arriere-plan mele une grille fine et un halo radial bleu (RGB [5,17,36] a [44,62,106]). Deplacer ou masquer trois blocs trimestriels (carte ARR L05, badge +42 % L08 et graphique L09) cree 1 075 289 px (26,25 % de la diapositive) de trous ou tout cache uni dans PowerPoint reste visible.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/2-why-solid-patching-fails-grid-glow-audit.jpg" alt="Pixel audit comparing 1,075,289 px naive holes and solid PowerPoint patches against repainted dark-grid base" />
+      <figcaption>Measured hole area (1,075,289 px / 26.25%) vs. continuous dark-grid repainted base.webp.</figcaption>
+    </figure>
+
+    <h2>2. Separation mesuree en 12 calques et limite honnete sur .pptx</h2>
+    <p>Une separation complete LayerGrab a tourne en 97 secondes, livrant 11 calques RGBA de premier plan plus 1 fond base.webp repeint (12 calques ; MAE de recomposition = 4,28/255 soit 1,68 %) [Measured run]. Transparence : LayerGrab n'exporte PAS directement en .pptx. Pour les PDF NotebookLM de 10 a 50 pages ou confidentiels, utilisez DeckEdit (OCR local gratuit dans le navigateur, jusqu'a 50 pages / 30 Mo) ou Codia AI NoteSlide (5 credits/mois gratuits ; Starter 20 $/mois) [Vendor docs]. Canva Pro (18 $/mois ou 144 $/an US) offre Grab Text mais n'exporte pas de .psd multicalque [Vendor docs].</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/3-q3-to-q4-live-infographic-rebuild-demo.jpg" alt="Three-panel progression showing flat slide, measured independent KPI layer shift, and illustrative Q4 simulation" />
+      <figcaption>Panels 1-2: Measured run (independent L05/L08 mobility). Panel 3: Illustrative programmatic simulation (not a real client project).</figcaption>
+    </figure>
+
+    <h2>3. Recette hybride sure sur PowerPoint et limites de Convertir en forme (SVG)</h2>
+    <p>Convertir un .svg en forme dans Microsoft PowerPoint ne garantit ni texte editable, ni polices exactes, ni groupes intacts [Vendor docs] : <textPath> et <tspan> imbriques peuvent etre vectorises, les polices integrees sont ignorees et les groupes <g> profonds se fragmentent. Methode hybride sure : verrouillez la base repeinte en Arriere-plan de diapositive, placez les cartes fixes en PNG transparent, ne convertissez que les icones simples (ou passez en .emf via Inkscape) et reconstruisez textes et graphiques nativement. Dans Photoshop et Figma, Text & SVG (Beta) (50 cr Basic / 40 cr Premium) fournit des calques Type editables (avec Raster Backup masque) et des TextNodes Figma natifs.</p>
+    <figure>
+      <img src="https://layergrab.com/articles/edit-notebooklm-ai-infographic-slide-layers/6-text-svg-beta-live-edit-and-ppt-svg-limits.jpg" alt="LayerGrab Text and SVG Beta architecture alongside PowerPoint SVG Convert to Shape limits" />
+      <figcaption>Text &amp; SVG (Beta) editable Photoshop/Figma architecture vs. documented PowerPoint SVG Convert-to-Shape limits.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>Mention : Publie par LayerGrab (layergrab.com). Le panneau T4 de la figure 3 est une simulation programmatique illustrative sur nos calques mesures, et non un livrable client. Chaque nouveau compte recoit 1 test gratuit One layer sur le web + 1 dans les plugins.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers" rel="noopener">Guide complet 2027 : Modifier les infographies NotebookLM et IA en calques</a></li>
+      <li><a href="https://layergrab.com/image-to-psd" rel="noopener">LayerGrab PNG vers PSD multicalque</a></li>
+      <li><a href="https://layergrab.com/image-to-editable-text-psd" rel="noopener">LayerGrab Text & SVG (Beta) texte editable</a></li>
+      <li><a href="https://layergrab.com/figma-plugin" rel="noopener">Plugin LayerGrab pour calques editables Figma</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop" rel="noopener">Plugin LayerGrab pour Adobe Photoshop</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
