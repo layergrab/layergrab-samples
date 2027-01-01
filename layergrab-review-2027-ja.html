@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LayerGrab レビュー（2027年版）：最強のレイヤー分離ツールか？29秒実測と5ツール客観比較</title>
+  <meta name="description" content="LayerGrab 2027年実機レビュー：29秒無料One layer実測と8BPS PSD検証、MAE再計算監査、UIの不満点、Canva・LayerSplit・Qwen・Photopeaとの客観比較。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://layergrab.github.io/layergrab-samples/layergrab-review-2027-ja.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: #0f172a; background: #f8fafc; margin: 0; padding: 28px 16px; }
+    main { max-width: 860px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 36px 32px; box-shadow: 0 2px 14px rgba(15,23,42,0.06); }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin-top: 0; }
+    h2 { font-size: 1.3rem; margin-top: 2rem; color: #1e293b; }
+    figure { margin: 22px 0; background: #f1f5f9; border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: #475569; padding: 10px 14px; }
+    .box { background: #eef2ff; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Published 2027-01-01 · <a href="https://layergrab.com/">LayerGrab</a> · <a href="https://layergrab.com/blog/layergrab-review">Official 2027 Review</a></p>
+    <h1>LayerGrab レビュー（2027年版）：最強のレイヤー分離ツールか？29秒実測と5ツール客観比較</h1>
+    <p>LayerGrabはPhotoshop・Figma・Sketchの実務に導入する価値があるのか、それともCanva Magic Layers・LayerSplit・Qwen-Image-Layered・Photopeaを選ぶべきか？2027年1月1日の29秒ライブ実測、PSDバイナリ検証、正直なUIの課題まで整理しました。</p>
+    <figure>
+      <img src="https://layergrab.github.io/layergrab-samples/assets/p28/1-hero-layergrab-zero-friction-multi-app.jpg" alt="LayerGrab 2027 review hero showing real headphones-banner separation at 2.69% native-resolution MAE" />
+      <figcaption>Measured run: headphones-banner (1360x768 -> 2720x1536, 66 s, 8 layers, 2.69% native-res MAE).</figcaption>
+    </figure>
+
+    <h2>1. 5ツール客観比較とデザイナー職種別のおすすめ選定</h2>
+    <p>LayerGrab（layergrab.com）は最大16枚の命名済みRGBA透過レイヤー、背景再描画、ネイティブ.psd出力、さらにText & SVG (Beta)（一律50cr Basic / 40cr Premium、非表示Raster Backup付の編集可能Typeレイヤー）を求めるPhotoshop・Figma・Sketchユーザーに向きます。Canva完結ならCanva Magic Layers（Pro $18/月、ネイティブ.psd不可）[Vendor docs]、稀なブラウザ単発分割ならLayerSplit（無期限パック$4.90〜$19.90、最大2,560px、PS/Figmaプラグイン無し）[Vendor docs]、自社GPU運用ならQwen-Image-Layered（Apache 2.0、標準640px）[Vendor docs]、単色切り抜きや元PSD保有ならPhotopea（無料）[Vendor docs]が合理的です。</p>
+    <figure>
+      <img src="https://layergrab.github.io/layergrab-samples/assets/p28/3-five-tool-objective-comparison-2027.jpg" alt="Objective 5-tool comparison matrix and coffee-poster comparison between LayerGrab and Qwen-Image-Layered" />
+      <figcaption>Objective 5-tool benchmark (verified 2027-01-01) and same-poster coffee-poster resolution comparison.</figcaption>
+    </figure>
+
+    <h2>2. 2027年ライブ実測（29秒無料One layer）と正直なUIの課題</h2>
+    <p>2027年1月1日に未公開の新規1600x1000テスト画像（fresh-ux-test-card.png）を使い、既存Basicアカウントの未使用Web無料One layer枠で実測（クレジット消費0、残高530維持）。グリッド・シアン弧線・濃色カード角・マイク上端にまたがる斜めオレンジバッジを29秒で分離し、3.55MBの8BPS 8bit RGB .psd（2560x1600、2層、ネイティブMAE 2.10%）を出力しました[Measured run]。200%拡大検証ではカード角とグリッドは綺麗ですが、シアン細線が角手前で僅かに途切れ、回転エッジに軽いラスタ段差が残ります。UIの課題として1280x800でのレイヤー名省略、Google OAuth限定、サンプル切替2.1〜3.0秒を確認しました[Observed UX]。</p>
+    <figure>
+      <img src="https://layergrab.github.io/layergrab-samples/assets/p28/2-live-2027-free-one-layer-walkthrough-and-psd.jpg" alt="Live 2027-01-01 free One layer test showing 29-second split, 200% zoom crop, 8BPS PSD header, and UI friction" />
+      <figcaption>Live 2027-01-01 free One layer run (29 s, 2.10% MAE, 3.55 MB 8BPS .psd, 200% crop check &amp; observed UI friction).</figcaption>
+    </figure>
+
+    <h2>3. MAE計算基準の統一と解像度差の比較限界</h2>
+    <p>全サンプルを原図ネイティブ解像度基準（comp -> orig, LANCZOS）で統一すると、growth-report-slide 1.68%（12層・97秒）、今回実測 2.10%（29秒）、two-people-photo 2.22%（46秒）、headphones-banner 2.69%（8層・66秒 ※原図2倍拡大基準では2.77%）となります。同一coffee-poster比較ではLayerGrabが1760x2368（11命名層、MAE 4.78%）、Qwen-Image-Layeredが544x736（4無名層、544x736基準1.86% / 880x1184基準2.11%）で画素数に約10.4倍の差があり、MAE単独では実用性を測れません。</p>
+    <figure>
+      <img src="https://layergrab.github.io/layergrab-samples/assets/p28/5-layergrab-ecosystem-pricing-and-boundaries.jpg" alt="LayerGrab onboarding flow, code-verified pricing math, and honest fit boundaries" />
+      <figcaption>Code-verified LayerGrab pricing math, onboarding steps, and honest fit boundaries.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>開示：LayerGrabチーム（layergrab.com）によるレビューです。8種類のサンプルはログイン不要で操作でき、Googleログイン（カード不要）でWebとプラグイン各1回の無料One layer分割を試せます。</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+      <li><a href="https://layergrab.com/blog/layergrab-review">LayerGrab 2027年完全レビュー＆実測PSDダウンロード</a></li>
+      <li><a href="https://layergrab.com/ja">LayerGrab 日本語版 — 画像をレイヤー分けするAI</a></li>
+      <li><a href="https://layergrab.com/plugin-for-photoshop">Adobe Photoshop用 LayerGrab プラグイン</a></li>
+      <li><a href="https://layergrab.com/figma-plugin">Figma用 LayerGrab プラグイン</a></li>
+      <li><a href="https://layergrab.com/pricing">LayerGrab 料金・クレジット体系</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
