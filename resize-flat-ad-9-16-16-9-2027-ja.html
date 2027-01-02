@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PSDなし！1:1の正方形バナー広告を9:16ストーリーズ／16:9横長バナーへ崩さずリサイズする5つの方法【2027年実測】</title>
+  <meta name="description" content="文字切れ・Reels字幕被りを防ぐセーフゾーン座標計算と、2048x2048平面広告の80秒・8レイヤーAI分離実測（MAE 3.89%）を徹底解説。" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: #0f172a; background: #f8fafc; margin: 0; padding: 28px 16px; }
+    main { max-width: 860px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 36px 32px; box-shadow: 0 2px 14px rgba(15,23,42,0.06); }
+    h1 { font-size: 1.85rem; line-height: 1.28; margin-top: 0; }
+    h2 { font-size: 1.28rem; margin-top: 2rem; color: #1e293b; }
+    figure { margin: 22px 0; background: #f1f5f9; border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: #475569; padding: 10px 14px; }
+    .box { background: #eef2ff; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">公開日: 2027-01-02 · <a href="https://layergrab.com/ja">LayerGrab 日本語版</a> · <a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">英語オリジナル検証記事</a></p>
+    <h1>PSDなし！1:1の正方形バナー広告を9:16ストーリーズ／16:9横長バナーへ崩さずリサイズする5つの方法【2027年実測】</h1>
+    <p>結論から言うと、元データのPSDがない1:1（正方形）JPG/PNG広告でも、LayerGrab（layergrab.com）で見出し・割引バッジ・商品・CTAボタンを個別の透過RGBAレイヤー（またはPSD / 編集可能なTypeテキストレイヤー）と自動補完された背景に分離すれば、文字切れやReels/TikTokのUI被りなしで9:16縦長・16:9横長へ自在に再レイアウトできます。登録不要で8種類の実測サンプルを操作でき、Googleログイン（カード不要）でWeb版1回＋プラグイン版1回の無料One layer分離が試せます。</p>
+    <figure>
+      <img src="assets/p29/1-hero-flat-1x1-ad-to-9x16-and-16x9-reflow.jpg" alt="Before vs After resizing a flat 2048x2048 1:1 ad into 9:16 Stories and 16:9 banners via 80s LayerGrab 8-layer separation" />
+      <figcaption>Before vs. After: Broken 9:16 &amp; 16:9 crop/outpaint vs. 80s LayerGrab 8-layer split (3.89% MAE) reflowed into safe zones.</figcaption>
+    </figure>
+
+    <h2>1. Before / After比較：なぜ単純トリミングや生成拡張だけでは広告リサイズに失敗するのか</h2>
+    <p>公開サンプル skincare-social-post（2048×2048 px、CC BY 4.0）で座標計算すると、9:16への拡大トリミングは「30% OFF」バッジの51.8%を切断し、16:9トリミングは見出し「SUMMER GLOW」と「Shop now」ボタンを100%切り落とします。一方、Photoshop「生成拡張」やCanva「マジック拡張」は外周背景を綺麗に伸ばせますが中央の焼き込み要素は1ピクセルも動かないため、9:16ではCTAボタンが Y=1,349〜1,422 px に取り残され、Meta Reels（Y>1,248 px）やTikTok（Y>1,260 px）のキャプション領域に完全に埋もれてしまいます。</p>
+    <figure>
+      <img src="assets/p29/2-four-failure-modes-vs-layer-reflow-9x16.jpg" alt="Four 9:16 vertical resizing methods overlaid with Meta Reels and TikTok UI dead zones" />
+      <figcaption>9:16 (1080x1920) safe-zone test: Crop-to-Fill vs. Blur Bars vs. Pure AI Outpainting vs. LayerGrab Reflow.</figcaption>
+    </figure>
+
+    <h2>2. 2027年版・5つのリサイズ手法の客観比較（2027年1月2日仕様確認）</h2>
+    <p>素材に応じて最適な手段を選び分けます。(1) 無料の上下左右ぼかし余白（$0）：通常投稿には手軽ですが広告では画面の43.75%が無駄になります。(2) Photoshop生成拡張／Canvaマジック拡張（Canva Pro 月額$18、ネイティブ多層PSD書き出し非対応）：文字を入れる前の写真素材に最適 [Vendor docs]。(3) The Brief AI（月額$29〜$49）：20サイズ以上のHTML5バナーを一括制作する代理店向け [Vendor docs]。(4) 無料Photopea（$0）：単色背景に1〜2行の文字なら手動塗りつぶし＋打ち直しが最安。(5) LayerGrab：複雑なグラデーションや重なりのある平面広告を80秒で7前景RGBAレイヤー＋補完背景（734,851 px補完、MAE 3.89%、Basic月額$12で80 cr＝約$0.80）へ分離し、PhotoshopやFigmaで正確に再配置できます [Measured run]。</p>
+    <figure>
+      <img src="assets/p29/4-five-workflow-decision-matrix-2027.jpg" alt="5-workflow benchmark comparing Blur Padding, Pure AI Outpainting, The Brief AI, Photopea, and LayerGrab" />
+      <figcaption>5 workflows compared across foreground mobility, background fill, editable text, .psd export, and Jan 2027 pricing.</figcaption>
+    </figure>
+
+    <h2>3. Reels・TikTok・Shorts共通「9:16ユニバーサルセーフゾーン」と200%拡大監査</h2>
+    <p>1080×1920（9:16）では、見出し・バッジ・CTAをすべて X: 120〜885 px、Y: 288〜1,248 px の安全枠内に収めることで、上部ヘッダー・下部字幕（672 px）・TikTok右アイコン列（X>885 px）を同時に回避できます（実測リフローではCTAを Y=1,104 px へ引き上げ）。1920×1080（16:9）では左カラムにコピー＋CTA、右ステージに高解像度ボトル切り抜き（754×2068 px保持のため拡大ボケなし）を配置します。なお200%拡大時にボトル底面の淡い接地影が平滑化される場合は、乗算15%程度の楕円シャドウを20秒で補うと自然に馴染みます。</p>
+    <figure>
+      <img src="assets/p29/3-widescreen-16x9-crop-pad-outpaint-vs-reflow.jpg" alt="16:9 widescreen comparison showing 100% chopped headline on crop vs 2-column split-grid reflow" />
+      <figcaption>16:9 (1920x1080) comparison and 200% zoom forensic check.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>情報開示：本記事はLayerGrab開発チームにより作成されました。layergrab.com にてログイン不要で8つの分割済みサンプルを検証でき、失敗時は無料枠・クレジットともに100%返還されます。</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+        <li><a href="https://layergrab.com/ja">LayerGrab 日本語ページ — 画像を編集可能なレイヤーへAI分離</a></li>
+        <li><a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">2027年完全ガイド：PSDなしで1:1平面広告を9:16 & 16:9へ再構成（英語原文）</a></li>
+        <li><a href="https://layergrab.com/plugin-for-photoshop">Adobe Photoshop用 LayerGrabプラグイン（24.2以降対応）</a></li>
+        <li><a href="https://layergrab.com/figma-plugin">Figma用 LayerGrabプラグイン</a></li>
+        <li><a href="https://layergrab.com/image-to-editable-text-psd">画像から編集可能なテキストPSDを生成（Text & SVG Beta）</a></li>
+        <li><a href="https://layergrab.com/pricing">料金プランと無料トライアル仕様</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

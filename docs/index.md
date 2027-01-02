@@ -21,6 +21,7 @@
 
 | Sample ID | Input Resolution | Processing Time | Output Structure | Native-Res Reassembly MAE | Reference Case Study |
 |---|---|---|---|---|---|
+| `skincare-social-post` | `2048 × 2048 px` | `80 s` | `8` layers (`7` RGBA foreground + `1` repainted base; `734,851 px` filled) | `3.89%` | [Resize a Flat Ad to 9:16 & 16:9 Without the PSD](https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd) |
 | `live-ux-trial-2027` | `1376 × 768 px` | `29 s` | `2` layers (`1` RGBA foreground + `1` inpainted base, `3.55 MB` `.psd`) | `2.10%` | [LayerGrab Review (2027): 5-Tool Buyer Guide](https://layergrab.com/blog/layergrab-review) |
 | `headphones-banner` | `1408 × 768 px` | `66 s` | `8` layers (`7` RGBA foreground + `1` inpainted base) | `2.69%` | [YouTube Thumbnail Editable Layers Guide](https://layergrab.com/blog/split-youtube-thumbnail-into-editable-layers) |
 | `growth-report-slide` | `2560 × 1600 px` | `97 s` | `12` layers (`11` RGBA foreground + `1` inpainted base; `1,075,289 px` occluded holes filled) | `1.68%` | [Edit NotebookLM & AI Infographics in Layers](https://layergrab.com/blog/edit-notebooklm-ai-infographic-slide-layers) |

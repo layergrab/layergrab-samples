@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PSD 원본 없이 1:1 평면 배너 광고를 9:16 릴스·틱톡 & 16:9 와이드 배너로 리사이즈하는 법 (2027 실측 가이드)</title>
+  <meta name="description" content="단순 크롭·AI 배경 확장의 CTA 가림 현상 분석, 9:16 유니버설 세이프존 픽셀 좌표, 80초 8레이어 분리 실측(MAE 3.89%) 완벽 정리." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: #0f172a; background: #f8fafc; margin: 0; padding: 28px 16px; }
+    main { max-width: 860px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 36px 32px; box-shadow: 0 2px 14px rgba(15,23,42,0.06); }
+    h1 { font-size: 1.85rem; line-height: 1.28; margin-top: 0; }
+    h2 { font-size: 1.28rem; margin-top: 2rem; color: #1e293b; }
+    figure { margin: 22px 0; background: #f1f5f9; border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: #475569; padding: 10px 14px; }
+    .box { background: #eef2ff; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">게시일: 2027-01-02 · <a href="https://layergrab.com/ko">LayerGrab 한국어</a> · <a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">영문 원본 벤치마크</a></p>
+    <h1>PSD 원본 없이 1:1 평면 배너 광고를 9:16 릴스·틱톡 & 16:9 와이드 배너로 리사이즈하는 법 (2027 실측 가이드)</h1>
+    <p>결론부터 말씀드리면, PSD 원본이 없는 1:1 정사각형 JPG/PNG 광고라도 LayerGrab(layergrab.com)으로 헤드라인, 할인 배지, 제품, CTA 버튼을 개별 투명 RGBA 레이어(.psd 또는 편집 가능한 Type 텍스트 레이어)와 복원된 배경으로 분리하면 글자 잘림이나 릴스/틱톡 자막 가림 없이 9:16 세로형과 16:9 가로형 배너로 깔끔하게 재배치할 수 있습니다. 회원가입 없이 8개 실제 샘플을 바로 드래그해 볼 수 있으며, Google 로그인(카드 불필요) 시 웹 1회 + 플러그인 1회 무료 One layer 분리를 제공합니다.</p>
+    <figure>
+      <img src="assets/p29/1-hero-flat-1x1-ad-to-9x16-and-16x9-reflow.jpg" alt="Before vs After resizing a flat 2048x2048 1:1 ad into 9:16 Stories and 16:9 banners via 80s LayerGrab 8-layer separation" />
+      <figcaption>Before vs. After: Broken 9:16 &amp; 16:9 crop/outpaint vs. 80s LayerGrab 8-layer split (3.89% MAE) reflowed into safe zones.</figcaption>
+    </figure>
+
+    <h2>1. Before vs. After: 왜 단순 크롭과 순수 AI 아웃페인팅은 배너 광고에서 실패할까?</h2>
+    <p>공개 샘플 skincare-social-post(2048×2048 px, CC BY 4.0)를 픽셀 단위로 검증한 결과, 9:16 꽉 채우기 크롭은 '30% OFF' 배지의 51.8%를 잘라내고, 16:9 크롭은 상단 헤드라인 'SUMMER GLOW'와 하단 'Shop now' 버튼을 100% 잘라버립니다. 또한 포토샵 Generative Expand나 캔바 Magic Expand 같은 순수 AI 배경 확장은 바깥 여백만 채울 뿐 내부 텍스트는 그대로 두기 때문에, 9:16 변환 시 'Shop now' 버튼이 Y=1,349~1,422 px에 고정되어 메타 릴스(Y>1,248 px)와 틱톡(Y>1,260 px) 하단 자막 UI 아래에 완전히 묻히게 됩니다.</p>
+    <figure>
+      <img src="assets/p29/2-four-failure-modes-vs-layer-reflow-9x16.jpg" alt="Four 9:16 vertical resizing methods overlaid with Meta Reels and TikTok UI dead zones" />
+      <figcaption>9:16 (1080x1920) safe-zone test: Crop-to-Fill vs. Blur Bars vs. Pure AI Outpainting vs. LayerGrab Reflow.</figcaption>
+    </figure>
+
+    <h2>2. 5가지 리사이즈 워크플로우 객관적 비교 (2027년 1월 2일 기준)</h2>
+    <p>원본 상태에 맞춰 도구를 선택하세요. (1) 무료 블러 여백 채우기($0): 일반 피드 재업로드용. (2) Photoshop Generative Expand / Canva Magic Expand(Canva Pro 월 $18, 네이티브 다중 레이어 .psd 내보내기 미지원): 텍스트가 없는 순수 제품 사진 확장에 최적 [Vendor docs]. (3) The Brief AI(월 $29~$49): 20종 이상의 HTML5 디스플레이 배너를 처음부터 제작할 때 유리 [Vendor docs]. (4) 무료 Photopea($0): 단색 배경의 1~2줄 문구 수동 수정. (5) LayerGrab: 그라데이션·소품이 겹친 1:1 광고를 80초 만에 7개 전경 RGBA 레이어 + 깨끗한 배경(734,851 px 복원, MAE 3.89%, Basic 월 $12 기준 80 cr = $0.80)으로 분리해 피그마·포토샵에서 즉시 재배치합니다 [Measured run].</p>
+    <figure>
+      <img src="assets/p29/4-five-workflow-decision-matrix-2027.jpg" alt="5-workflow benchmark comparing Blur Padding, Pure AI Outpainting, The Brief AI, Photopea, and LayerGrab" />
+      <figcaption>5 workflows compared across foreground mobility, background fill, editable text, .psd export, and Jan 2027 pricing.</figcaption>
+    </figure>
+
+    <h2>3. 2027년 9:16 통합 세이프존 좌표 및 200% 확대 품질 검수</h2>
+    <p>1080×1920(9:16) 캔버스에서는 핵심 카피와 배지, CTA 버튼을 X: 120~885 px, Y: 288~1,248 px 안전 영역 안에 배치해야 상단 프로필·우측 틱톡 아이콘 열(X>885 px)·하단 672 px 자막 영역을 모두 피할 수 있습니다(실측 재배치에서 CTA를 Y=1,104 px로 상향). 1920×1080(16:9)에서는 좌측 카피+CTA, 우측 고해상도 세럼 병(754×2068 px 원본 컷아웃) 2단 그리드로 구성합니다. 문구 줄바꿈이나 할인율 수정이 필요할 때는 Text & SVG (Beta)(50/40 cr) 모드를 활용하세요.</p>
+    <figure>
+      <img src="assets/p29/3-widescreen-16x9-crop-pad-outpaint-vs-reflow.jpg" alt="16:9 widescreen comparison showing 100% chopped headline on crop vs 2-column split-grid reflow" />
+      <figcaption>16:9 (1920x1080) comparison and 200% zoom forensic check.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>고지사항: 본 가이드는 LayerGrab 엔지니어링 팀에서 작성했습니다. layergrab.com 에서 로그인 없이 8종 샘플 PSD를 확인하거나 무료 One layer 분리를 테스트할 수 있습니다.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+        <li><a href="https://layergrab.com/ko">LayerGrab 한국어 홈 — AI 이미지 레이어 분리</a></li>
+        <li><a href="https://layergrab.com/ko/detail-page">PSD 없이 상세페이지·배너 수정하기</a></li>
+        <li><a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">2027 전체 가이드: PSD 없이 1:1 광고를 9:16 & 16:9로 리사이즈 (영문)</a></li>
+        <li><a href="https://layergrab.com/figma-plugin">Figma용 LayerGrab 플러그인</a></li>
+        <li><a href="https://layergrab.com/plugin-for-photoshop">Adobe Photoshop용 LayerGrab 플러그인 (24.2+)</a></li>
+        <li><a href="https://layergrab.com/image-to-editable-text-psd">편집 가능한 텍스트 PSD 변환 (Text & SVG Beta)</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

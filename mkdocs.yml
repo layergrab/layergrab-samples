@@ -8,3 +8,4 @@ nav:
   - Overview & 2027 Benchmarks: index.md
   - 8BPS PSD Spec & MAE Audit: psd-8bps-mae-spec.md
   - MCP Server & Plugin Integration: mcp-and-plugins.md
+  - 9:16 & 16:9 Ad Reflow Spec: multi-ratio-ad-reflow-safe-zones.md

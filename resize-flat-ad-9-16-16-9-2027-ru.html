@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Как адаптировать плоский баннер 1:1 под 9:16 (Stories/Reels) и 16:9 без исходника PSD (Гайд 2027)</title>
+  <meta name="description" content="Сравнение 5 способов ресайза, точные координаты безопасных зон Reels/TikTok и реальный тест разделения баннера 2048x2048 на 8 слоев за 80 секунд (MAE 3,89%)." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: #0f172a; background: #f8fafc; margin: 0; padding: 28px 16px; }
+    main { max-width: 860px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 36px 32px; box-shadow: 0 2px 14px rgba(15,23,42,0.06); }
+    h1 { font-size: 1.85rem; line-height: 1.28; margin-top: 0; }
+    h2 { font-size: 1.28rem; margin-top: 2rem; color: #1e293b; }
+    figure { margin: 22px 0; background: #f1f5f9; border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: #475569; padding: 10px 14px; }
+    .box { background: #eef2ff; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Опубликовано 2027-01-02 · <a href="https://layergrab.com/ru">LayerGrab на русском</a> · <a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">Оригинальный тест (EN)</a></p>
+    <h1>Как адаптировать плоский баннер 1:1 под 9:16 (Stories/Reels) и 16:9 без исходника PSD (Гайд 2027)</h1>
+    <p>Короткий ответ: да — LayerGrab (layergrab.com) позволяет переверстать плоский рекламный креатив 1:1 (JPG/PNG) в вертикальный формат 9:16 и широкоэкранный 16:9 без исходного PSD, разделяя заголовки, бейджи скидок, товар и кнопку CTA на отдельные RGBA-слои, многослойный .psd или редактируемый текст Type поверх автоматически дорисованного фона. На сайте доступны 8 интерактивных примеров без регистрации, а вход через Google (без карты) дает 1 бесплатное разделение One layer в вебе и 1 в плагинах.</p>
+    <figure>
+      <img src="assets/p29/1-hero-flat-1x1-ad-to-9x16-and-16x9-reflow.jpg" alt="Before vs After resizing a flat 2048x2048 1:1 ad into 9:16 Stories and 16:9 banners via 80s LayerGrab 8-layer separation" />
+      <figcaption>Before vs. After: Broken 9:16 &amp; 16:9 crop/outpaint vs. 80s LayerGrab 8-layer split (3.89% MAE) reflowed into safe zones.</figcaption>
+    </figure>
+
+    <h2>1. До и После: почему обычная обрезка и чистый AI-аутпейнтинг ломают рекламные баннеры</h2>
+    <p>На открытом тестовом макете skincare-social-post (2048×2048 px, CC BY 4.0) обрезка под 9:16 срезает 51,8% бейджа «30% OFF», а обрезка под 16:9 полностью (на 100%) уничтожает заголовок «SUMMER GLOW» и кнопку «Shop now». Чистая дорисовка краев (Photoshop Generative Expand или Canva Magic Expand) отлично расширяет пустые фото, но не сдвигает внутренние элементы ни на пиксель: в 9:16 кнопка «Shop now» остается на Y=1349–1422 px прямо под подложкой описания Meta Reels (Y>1248 px) и TikTok (Y>1260 px).</p>
+    <figure>
+      <img src="assets/p29/2-four-failure-modes-vs-layer-reflow-9x16.jpg" alt="Four 9:16 vertical resizing methods overlaid with Meta Reels and TikTok UI dead zones" />
+      <figcaption>9:16 (1080x1920) safe-zone test: Crop-to-Fill vs. Blur Bars vs. Pure AI Outpainting vs. LayerGrab Reflow.</figcaption>
+    </figure>
+
+    <h2>2. Сравнение 5 рабочих процессов (проверено 2 января 2027 г.)</h2>
+    <p>Выбирайте инструмент под задачу: (1) Бесплатные размытые поля (0 USD) — только для быстрых органических репостов; (2) Photoshop Generative Expand или Canva Magic Expand (Canva Pro — 18 USD/мес., без нативного экспорта слоеного .psd) — лучший выбор для фотографий без текста [Vendor docs]; (3) The Brief AI (29–49 USD/мес.) — для потоковой сборки 20+ HTML5-баннеров в облачной студии [Vendor docs]; (4) Бесплатный Photopea (0 USD) — для ручной закраски сплошного однотонного фона; (5) LayerGrab разделяет сложный градиентный макет 1:1 за 80 с на 7 именованных RGBA-слоев + чистый фон (восстановлено 734 851 скрытых пикселей, MAE 3,89%; 80 кредитов = 0,80 USD на тарифе Basic за 12 USD/мес.) [Measured run].</p>
+    <figure>
+      <img src="assets/p29/4-five-workflow-decision-matrix-2027.jpg" alt="5-workflow benchmark comparing Blur Padding, Pure AI Outpainting, The Brief AI, Photopea, and LayerGrab" />
+      <figcaption>5 workflows compared across foreground mobility, background fill, editable text, .psd export, and Jan 2027 pricing.</figcaption>
+    </figure>
+
+    <h2>3. Универсальная безопасная зона 9:16 (Reels/TikTok/Shorts) и проверка при 200% зуме</h2>
+    <p>На холсте 1080×1920 (9:16) держите заголовки, бейджи и CTA строго внутри прямоугольника X: 120–885 px и Y: 288–1248 px — так вы одновременно обойдете нижний блок субтитров Reels (672 px) и правую колонку иконок TikTok (X>885 px), подняв кнопку CTA до Y=1104 px. Для 1920×1080 (16:9) выстройте двухколоночную сетку: текст и кнопка слева, четкий вырез флакона (754×2068 px без апскейл-мыла) справа. При перекомпоновке в узкие форматы с переносом строк используйте режим Text & SVG (Beta) (50/40 кредитов).</p>
+    <figure>
+      <img src="assets/p29/3-widescreen-16x9-crop-pad-outpaint-vs-reflow.jpg" alt="16:9 widescreen comparison showing 100% chopped headline on crop vs 2-column split-grid reflow" />
+      <figcaption>16:9 (1920x1080) comparison and 200% zoom forensic check.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>Раскрытие информации: материал подготовлен инженерной командой LayerGrab. Протестируйте 8 слоеных сэмплов без входа на layergrab.com (при сбое задачи бесплатная попытка и кредиты возвращаются на 100%).</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+        <li><a href="https://layergrab.com/ru">LayerGrab на русском — Разделить изображение на слои ИИ</a></li>
+        <li><a href="https://layergrab.com/ru/photoshop">Как разделить плоское изображение на слои для Photoshop</a></li>
+        <li><a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">Полный гайд 2027: Ресайз баннера 1:1 в 9:16 и 16:9 без PSD (EN)</a></li>
+        <li><a href="https://layergrab.com/figma-plugin">Плагин LayerGrab для Figma</a></li>
+        <li><a href="https://layergrab.com/plugin-for-photoshop">Плагин LayerGrab для Adobe Photoshop (24.2+)</a></li>
+        <li><a href="https://layergrab.com/image-to-editable-text-psd">Изображение в PSD с редактируемым текстом (Text & SVG Beta)</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

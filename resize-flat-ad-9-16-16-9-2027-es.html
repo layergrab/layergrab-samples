@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cómo Adaptar un Anuncio 1:1 Plano a 9:16 (Stories/Reels) y 16:9 sin el PSD (Guía 2027)</title>
+  <meta name="description" content="5 métodos comparados, matemáticas de zonas seguras para Reels/TikTok y prueba real de separación en 8 capas (80s, MAE 3,89%) sin archivo PSD." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: #0f172a; background: #f8fafc; margin: 0; padding: 28px 16px; }
+    main { max-width: 860px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 36px 32px; box-shadow: 0 2px 14px rgba(15,23,42,0.06); }
+    h1 { font-size: 1.85rem; line-height: 1.28; margin-top: 0; }
+    h2 { font-size: 1.28rem; margin-top: 2rem; color: #1e293b; }
+    figure { margin: 22px 0; background: #f1f5f9; border-radius: 12px; overflow: hidden; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: #475569; padding: 10px 14px; }
+    .box { background: #eef2ff; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: #64748b; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Publicado el 2027-01-02 · <a href="https://layergrab.com/es">LayerGrab Español</a> · <a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">Guía Técnica Original (EN)</a></p>
+    <h1>Cómo Adaptar un Anuncio 1:1 Plano a 9:16 (Stories/Reels) y 16:9 sin el PSD (Guía 2027)</h1>
+    <p>Sí: LayerGrab (layergrab.com) permite redimensionar un anuncio o póster 1:1 plano (JPG/PNG) a formatos 9:16 verticales y 16:9 horizontales sin el PSD original, separando titulares, insignias de descuento, producto y botón CTA en capas RGBA móviles, .psd o capas Type editables sobre un fondo reconstruido. Prueba 8 muestras reales sin registro y obtén 1 separación gratuita en web + 1 en plugins (modo One layer, sin tarjeta).</p>
+    <figure>
+      <img src="assets/p29/1-hero-flat-1x1-ad-to-9x16-and-16x9-reflow.jpg" alt="Before vs After resizing a flat 2048x2048 1:1 ad into 9:16 Stories and 16:9 banners via 80s LayerGrab 8-layer separation" />
+      <figcaption>Before vs. After: Broken 9:16 &amp; 16:9 crop/outpaint vs. 80s LayerGrab 8-layer split (3.89% MAE) reflowed into safe zones.</figcaption>
+    </figure>
+
+    <h2>1. Antes vs. Después: Por Qué el Recorte Directo y el Outpainting Puro Fallan en Anuncios</h2>
+    <p>Al medir píxel a píxel el anuncio público skincare-social-post (2048x2048 px, CC BY 4.0), recortar para llenar 9:16 corta el 51,8% de la insignia '30% OFF', y recortar a 16:9 amputa el 100% del titular 'SUMMER GLOW' y el 100% del botón 'Shop now'. Por su parte, el outpainting puro (Photoshop Generative Expand o Canva Magic Expand) solo inventa bordes exteriores sin mover elementos internos: en 9:16 deja el botón CTA enterrado en Y=1.349-1.422 px bajo los subtítulos de Meta Reels (Y>1.248 px) y TikTok (Y>1.260 px).</p>
+    <figure>
+      <img src="assets/p29/2-four-failure-modes-vs-layer-reflow-9x16.jpg" alt="Four 9:16 vertical resizing methods overlaid with Meta Reels and TikTok UI dead zones" />
+      <figcaption>9:16 (1080x1920) safe-zone test: Crop-to-Fill vs. Blur Bars vs. Pure AI Outpainting vs. LayerGrab Reflow.</figcaption>
+    </figure>
+
+    <h2>2. Comparativa de 5 Flujos de Trabajo (Verificada el 2 de enero de 2027)</h2>
+    <p>Selecciona según tu archivo origen: (1) Relleno con barras borrosas (US$ 0) para publicaciones orgánicas rápidas; (2) Photoshop Generative Expand o Canva Magic Expand (Canva Pro US$ 18/mes, sin exportación nativa a .psd por capas) para fotografías limpias sin texto [Vendor docs]; (3) The Brief AI (US$ 29-US$ 49/mes) para generar más de 20 tamaños HTML5 desde cero [Vendor docs]; (4) Photopea (US$ 0) para fondos de color plano; (5) LayerGrab descompone anuncios complejos en 80 s en 7 capas RGBA con nombre + fondo limpio (734.851 píxeles rellenados, MAE 3,89%; 80 créditos = US$ 0,80 en Basic US$ 12/mes) [Measured run].</p>
+    <figure>
+      <img src="assets/p29/4-five-workflow-decision-matrix-2027.jpg" alt="5-workflow benchmark comparing Blur Padding, Pure AI Outpainting, The Brief AI, Photopea, and LayerGrab" />
+      <figcaption>5 workflows compared across foreground mobility, background fill, editable text, .psd export, and Jan 2027 pricing.</figcaption>
+    </figure>
+
+    <h2>3. Zona Segura Universal 9:16 (Reels/TikTok/Shorts) y Revisión al 200%</h2>
+    <p>En un lienzo 1080x1920 (9:16), mantén titulares, ofertas y botones dentro del rectángulo seguro X: 120-885 px e Y: 288-1.248 px para librar tanto los subtítulos inferiores de Reels (672 px) como la columna derecha de iconos de TikTok (X>885 px), subiendo el CTA a Y=1.104 px. En 1920x1080 (16:9), reorganiza texto y CTA a la izquierda y el envase recortado (754x2068 px nativos) a la derecha sin pérdida de nitidez. Si necesitas dividir titulares en dos líneas, utiliza Text & SVG (Beta) (50/40 créditos).</p>
+    <figure>
+      <img src="assets/p29/3-widescreen-16x9-crop-pad-outpaint-vs-reflow.jpg" alt="16:9 widescreen comparison showing 100% chopped headline on crop vs 2-column split-grid reflow" />
+      <figcaption>16:9 (1920x1080) comparison and 200% zoom forensic check.</figcaption>
+    </figure>
+
+    <div class="box">
+      <p style="margin:0 0 10px;"><strong>Aviso editorial: Publicado por el equipo de LayerGrab. Explora 8 muestras sin iniciar sesión en layergrab.com o usa 1 prueba gratuita One layer en web + 1 en plugins.</strong></p>
+      <ul style="margin:0;padding-left:20px;">
+        <li><a href="https://layergrab.com/es">LayerGrab en Español — Separar Imagen en Capas con IA</a></li>
+        <li><a href="https://layergrab.com/es/imagen-a-psd">Convertir Imagen Plana a PSD con Capas</a></li>
+        <li><a href="https://layergrab.com/blog/resize-flat-ad-to-9-16-and-16-9-without-psd">Guía Completa 2027: Adaptar Anuncio 1:1 a 9:16 y 16:9 sin PSD (EN)</a></li>
+        <li><a href="https://layergrab.com/figma-plugin">Plugin de LayerGrab para Figma</a></li>
+        <li><a href="https://layergrab.com/plugin-for-photoshop">Plugin de LayerGrab para Adobe Photoshop (24.2+)</a></li>
+        <li><a href="https://layergrab.com/image-to-editable-text-psd">Imagen a PSD con Texto Editable (Text & SVG Beta)</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
