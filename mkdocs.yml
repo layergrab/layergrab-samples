@@ -1,0 +1,10 @@
+site_name: "LayerGrab Technical Docs & 2027 PSD Benchmark Handbook"
+site_url: "https://layergrab-docs.readthedocs.io/"
+site_description: "Open technical specification, client-side 8BPS layered PSD verification, MCP Streamable HTTP integration, and CC BY 4.0 MAE benchmarks for LayerGrab."
+repo_url: "https://github.com/layergrab/layergrab-samples"
+theme:
+  name: readthedocs
+nav:
+  - Overview & 2027 Benchmarks: index.md
+  - 8BPS PSD Spec & MAE Audit: psd-8bps-mae-spec.md
+  - MCP Server & Plugin Integration: mcp-and-plugins.md
